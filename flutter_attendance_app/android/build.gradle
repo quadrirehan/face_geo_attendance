@@ -1,0 +1,29 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+// Provide missing CallbackToFutureAdapter class required by camera-core 1.5.3
+subprojects { sub ->
+    sub.plugins.withId("com.android.library") {
+        if (sub.name == "camera_android_camerax") {
+            sub.dependencies {
+                implementation "androidx.concurrent:concurrent-futures:1.2.0"
+            }
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
