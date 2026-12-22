@@ -1,0 +1,11 @@
+pyproject.toml
+face_attendance_lib/__init__.py
+face_attendance_lib/config.py
+face_attendance_lib/geofence.py
+face_attendance_lib/recognizer.py
+face_attendance_lib/storage.py
+face_attendance_lib.egg-info/PKG-INFO
+face_attendance_lib.egg-info/SOURCES.txt
+face_attendance_lib.egg-info/dependency_links.txt
+face_attendance_lib.egg-info/requires.txt
+face_attendance_lib.egg-info/top_level.txt
